@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Ultimate Weather App - Real-time weather, 5-day forecast, and geolocation support.">
+    <title>SkyCast - Ultimate Weather App</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="weather-default">
+    <div class="background-overlay"></div>
+
+    <div class="container">
+        <main class="weather-app">
+            <!-- Header & Search -->
+            <header class="app-header">
+                <div class="header-top">
+                    <h1>SkyCast</h1>
+                    <div class="unit-toggle">
+                        <span class="unit-label">°C</span>
+                        <label class="switch">
+                            <input type="checkbox" id="unitCheckbox">
+                            <span class="slider round"></span>
+                        </label>
+                        <span class="unit-label">°F</span>
+                    </div>
+                </div>
+
+                <div class="search-area">
+                    <div class="search-input-group">
+                        <input type="text" id="cityInput" placeholder="Enter city name..." autocomplete="off">
+                        <div id="searchSuggestions" class="search-suggestions hidden"></div>
+                        <button id="locationBtn" title="Use current location">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M12 22s-8-4.5-8-11.8A8 8 0 0 1 12 2a8 8 0 0 1 8 8.2c0 7.3-8 11.8-8 11.8z">
+                                </path>
+                                <circle cx="12" cy="10" r="3"></circle>
+                            </svg>
+                        </button>
+                    </div>
+                    <button id="searchBtn" class="primary-btn">Search</button>
+                </div>
+
+                <div id="recentSearches" class="recent-searches">
+                    <!-- Chips will be added here via JS -->
+                </div>
+            </header>
+
+            <!-- Status Messages -->
+            <div id="statusContainer">
+                <div id="loadingState" class="status-msg hidden">
+                    <div class="spinner"></div>
+                    <p>Scanning the skies...</p>
+                </div>
+                <div id="errorState" class="status-msg hidden">
+                    <div class="error-icon">!</div>
+                    <p id="errorMessage"></p>
+                </div>
+            </div>
+
+            <!-- Main Weather Content -->
+            <section id="weatherContent" class="hidden">
+                <div class="current-weather">
+                    <div class="main-info">
+                        <div class="location-box">
+                            <h2 id="cityName"></h2>
+                            <p id="currentDate"></p>
+                        </div>
+                        <div class="temp-box">
+                            <img id="weatherIcon" src="" alt="Weather icon">
+                            <div class="temp-details">
+                                <span id="temperature"></span><span class="unit">°</span>
+                                <p id="weatherDescription"></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <span class="label">Feels Like</span>
+                            <span id="feelsLike" class="value"></span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="label">Humidity</span>
+                            <span id="humidity" class="value"></span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="label">Wind Speed</span>
+                            <span id="windSpeed" class="value"></span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="label">Pressure</span>
+                            <span id="pressure" class="value"></span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="label">Visibility</span>
+                            <span id="visibility" class="value"></span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="label">UV Index</span>
+                            <span id="uvIndex" class="value"></span>
+                        </div>
+                    </div>
+
+                    <!-- Sun Times -->
+                    <div class="sun-times">
+                        <div class="sun-item">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <circle cx="12" cy="12" r="5"></circle>
+                                <line x1="12" y1="1" x2="12" y2="3"></line>
+                                <line x1="12" y1="21" x2="12" y2="23"></line>
+                                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                                <line x1="1" y1="12" x2="3" y2="12"></line>
+                                <line x1="21" y1="12" x2="23" y2="12"></line>
+                                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                            </svg>
+                            <div>
+                                <span class="sun-label">Sunrise</span>
+                                <span id="sunrise" class="sun-time"></span>
+                            </div>
+                        </div>
+                        <div class="sun-item">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M17 18a5 5 0 0 0-10 0"></path>
+                                <line x1="12" y1="2" x2="12" y2="9"></line>
+                                <line x1="4.22" y1="10.22" x2="5.64" y2="11.64"></line>
+                                <line x1="1" y1="18" x2="3" y2="18"></line>
+                                <line x1="21" y1="18" x2="23" y2="18"></line>
+                                <line x1="18.36" y1="11.64" x2="19.78" y2="10.22"></line>
+                                <line x1="23" y1="22" x2="1" y2="22"></line>
+                                <polyline points="8 6 12 2 16 6"></polyline>
+                            </svg>
+                            <div>
+                                <span class="sun-label">Sunset</span>
+                                <span id="sunset" class="sun-time"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5-Day Forecast -->
+                <div class="forecast-section">
+                    <h3>5-Day Forecast</h3>
+                    <div id="forecastContainer" class="forecast-grid">
+                        <!-- Forecast items will be added here -->
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="app-footer">
+            <p>Built with &hearts; &bull; Data from OpenWeatherMap</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
